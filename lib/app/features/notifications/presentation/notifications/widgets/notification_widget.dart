@@ -58,7 +58,7 @@ class NotificationWidget extends GetView<NotificationsController> {
                 ? Theme.of(context).brightness == Brightness.light
                     ? AppAssets.logo
                     : AppAssets.logoWhite
-                : AppUrls.baseUrl + notificationsData.image,
+                : AppUrls.image(notificationsData.image),
             fit:
                 notificationsData.image.isEmpty ? BoxFit.contain : BoxFit.cover,
             paddingHorizontalTitle: AppDimensions.paddingOrMargin16,

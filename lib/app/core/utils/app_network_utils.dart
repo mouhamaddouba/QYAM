@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:get/get.dart';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:qyam_novers_mobile/app/core/values/constants/app_urls.dart';
 
 abstract class AppNetworkUtils {
   Future<bool> get isConnected;
@@ -54,6 +55,11 @@ class NetworkConnectivity {
   }
 
   Future<bool> isConnected() async {
+    // The local mock backend needs no internet
+    if (AppUrls.useMockApi) {
+      return true;
+    }
+
     try {
       final result = await InternetAddress.lookup(_lookupDomain);
       return result.isNotEmpty && result[0].rawAddress.isNotEmpty;

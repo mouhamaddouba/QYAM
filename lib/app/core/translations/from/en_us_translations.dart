@@ -161,4 +161,20 @@ final Map<String, String> enUS = {
   AppStrings.unKnowSender: 'The sender is unknown',
   AppStrings.unKnowEmail: 'No email',
   //endregion notification
+
+  //region new design
+  AppStrings.liveNow: 'Now',
+  AppStrings.startsIn: 'In @minutes min',
+  AppStrings.minutesLeft: '@minutes min left',
+  AppStrings.examInDays: 'In @days days',
+  AppStrings.examToday: 'Today',
+  AppStrings.examTomorrow: 'Tomorrow',
+  AppStrings.presentDays: 'Present',
+  AppStrings.absentDays: 'Absent',
+  AppStrings.attendanceRate: 'Attendance',
+  AppStrings.lastPayment: 'Last payment',
+  AppStrings.paymentsCount: 'Payments',
+  AppStrings.currency: 'SYP',
+  AppStrings.demoAccountsHint: 'The original server is offline, you are using demo data.\nStudent: 0911111111 | Teacher: 0922222222\nPassword: 123456',
+  //endregion new design
 };

@@ -5,9 +5,10 @@ import 'package:get/get.dart';
 import 'package:qyam_novers_mobile/app/core/values/app_strings.dart';
 import 'package:qyam_novers_mobile/app/features/teacher_dashboard_payments/presentation/teacher_payments/teacher_dashboard_payments_controller.dart';
 import 'package:qyam_novers_mobile/app/features/teacher_dashboard_payments/presentation/teacher_payments/widgets/views/teacher_dashboard_payments_app_bar_view.dart';
+import 'package:qyam_novers_mobile/app/features/teacher_dashboard_payments/presentation/teacher_payments/widgets/views/teacher_dashboard_payments_summary_view.dart';
 import 'package:qyam_novers_mobile/app/features/teacher_dashboard_payments/presentation/teacher_payments/widgets/views/teacher_dashboard_payments_list_view.dart';
 
-import 'package:qyam_novers_mobile/app/global_widgets/app_loading_widget.dart';
+import 'package:qyam_novers_mobile/app/global_widgets/app_skeleton_list_widget.dart';
 import 'package:qyam_novers_mobile/app/global_widgets/app_no_data_found_widget.dart';
 
 class TeacherDashboardPaymentsPage
@@ -30,14 +31,15 @@ class TeacherDashboardPaymentsPage
                 // App bar
                 const TeacherDashboardPaymentsAppBarView(),
 
+                // Summary of the payments
+                const TeacherDashboardPaymentsSummaryView(),
+
                 controller.state().isLoading &&
                         controller.state().teacherPayments.isEmpty
 
                     // Loading
                     ? const Expanded(
-                        child: Center(
-                          child: AppLoadingWidget(),
-                        ),
+                        child: AppSkeletonListWidget(),
                       )
 
                     // Body Payments

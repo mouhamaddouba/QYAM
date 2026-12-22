@@ -27,7 +27,7 @@ class StudentAccountImageView extends GetView<StudentAccountController> {
               ? Theme.of(context).brightness == Brightness.light
                   ? AppAssets.logo
                   : AppAssets.logoWhite
-              : AppUrls.baseUrl + AuthUserUtils.image,
+              : AppUrls.image(AuthUserUtils.image),
           fit: AuthUserUtils.image.isEmpty ? BoxFit.contain : BoxFit.fill,
           width: AppDimensions.width180,
           height: AppDimensions.height180,

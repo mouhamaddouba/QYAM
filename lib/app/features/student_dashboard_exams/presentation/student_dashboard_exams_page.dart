@@ -6,7 +6,7 @@ import 'package:qyam_novers_mobile/app/core/values/app_dimensions.dart';
 import 'package:qyam_novers_mobile/app/core/values/app_strings.dart';
 import 'package:qyam_novers_mobile/app/features/student_dashboard_exams/presentation/ui/student_dashboard_exams_ui_event.dart';
 
-import 'package:qyam_novers_mobile/app/global_widgets/app_loading_widget.dart';
+import 'package:qyam_novers_mobile/app/global_widgets/app_skeleton_list_widget.dart';
 import 'package:qyam_novers_mobile/app/global_widgets/app_no_data_found_widget.dart';
 
 import 'package:qyam_novers_mobile/app/features/student_dashboard_exams/presentation/student_dashboard_exams_controller.dart';
@@ -40,10 +40,8 @@ class StudentDashboardExamsPage
                 controller.state().isLoading && controller.state().exmas.isEmpty
 
                     // Loading
-                    ? Expanded(
-                        child: Center(
-                          child: AppLoadingWidget(),
-                        ),
+                    ? const Expanded(
+                        child: AppSkeletonListWidget(),
                       )
 
                     // Body exams

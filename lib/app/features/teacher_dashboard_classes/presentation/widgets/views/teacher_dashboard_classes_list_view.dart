@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
 
+import 'package:qyam_novers_mobile/app/global_widgets/app_entrance_widget.dart';
+import 'package:qyam_novers_mobile/app/global_widgets/app_pressable_widget.dart';
+
 import 'package:qyam_novers_mobile/app/core/values/app_strings.dart';
 import 'package:qyam_novers_mobile/app/core/values/app_dimensions.dart';
 import 'package:qyam_novers_mobile/app/features/teacher_dashboard_classes/presentation/ui/teacher_dashboard_classes_ui_event.dart';
@@ -64,8 +67,16 @@ class TeacherDashboardClassesListView
                         }
 
                         // Class card
-                        return TeacherClassesWidget(
-                          classes: controller.state().filteredData[index],
+                        return AppEntranceWidget(
+                          key: ObjectKey(
+                            controller.state().filteredData[index],
+                          ),
+                          index: index,
+                          child: AppPressableWidget(
+                            child: TeacherClassesWidget(
+                              classes: controller.state().filteredData[index],
+                            ),
+                          ),
                         );
                       },
                       separatorBuilder: (BuildContext context, int index) {

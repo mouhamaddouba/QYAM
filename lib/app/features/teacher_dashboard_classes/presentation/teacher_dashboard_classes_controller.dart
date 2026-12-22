@@ -55,6 +55,11 @@ class TeacherDashboardClassesController extends GetxController {
     _processArguments();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      // The day picker centers the selected day by itself now
+      if (!state().scrollController.hasClients) {
+        return;
+      }
+
       state().scrollController.animateTo(
             state().scrollController.position.maxScrollExtent,
             duration: Duration(

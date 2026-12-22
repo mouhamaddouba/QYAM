@@ -158,6 +158,22 @@ final Map<String, String> arSA = {
   AppStrings.notificationDetails: 'تفاصيل الإشعار',
   AppStrings.noNotification: 'لا يوجد إشعارات  ^_^',
   AppStrings.unKnowSender: 'المرسل غير معروف',
-  AppStrings.unKnowEmail: 'لا يوجد إيميل'
+  AppStrings.unKnowEmail: 'لا يوجد إيميل',
   //endregion notification
+
+  //region new design
+  AppStrings.liveNow: 'الآن',
+  AppStrings.startsIn: 'بعد @minutes د',
+  AppStrings.minutesLeft: 'باقي @minutes د',
+  AppStrings.examInDays: 'بعد @days يوم',
+  AppStrings.examToday: 'اليوم',
+  AppStrings.examTomorrow: 'غداً',
+  AppStrings.presentDays: 'حضور',
+  AppStrings.absentDays: 'غياب',
+  AppStrings.attendanceRate: 'نسبة الحضور',
+  AppStrings.lastPayment: 'آخر دفعة',
+  AppStrings.paymentsCount: 'عدد الدفعات',
+  AppStrings.currency: 'ل.س',
+  AppStrings.demoAccountsHint: 'الخادم الأصلي متوقف، تعمل الآن ببيانات تجريبية.\nطالب: 0911111111 | مدرّس: 0922222222\nكلمة المرور: 123456',
+  //endregion new design
 };

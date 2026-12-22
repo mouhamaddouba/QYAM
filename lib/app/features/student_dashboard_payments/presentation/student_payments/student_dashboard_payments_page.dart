@@ -4,12 +4,13 @@ import 'package:get/get.dart';
 
 import 'package:qyam_novers_mobile/app/core/values/app_strings.dart';
 
-import 'package:qyam_novers_mobile/app/global_widgets/app_loading_widget.dart';
+import 'package:qyam_novers_mobile/app/global_widgets/app_skeleton_list_widget.dart';
 import 'package:qyam_novers_mobile/app/global_widgets/app_no_data_found_widget.dart';
 
 import 'package:qyam_novers_mobile/app/features/student_dashboard_payments/presentation/student_payments/student_dashboard_payments_controller.dart';
 import 'package:qyam_novers_mobile/app/features/student_dashboard_payments/presentation/student_payments/widgets/views/student_dashboard_payments_list_view.dart';
 import 'package:qyam_novers_mobile/app/features/student_dashboard_payments/presentation/student_payments/widgets/views/student_dashboard_payments_app_bar_view.dart';
+import 'package:qyam_novers_mobile/app/features/student_dashboard_payments/presentation/student_payments/widgets/views/student_dashboard_payments_summary_view.dart';
 
 class StudentDashboardPaymentsPage
     extends GetView<StudentDashboardPaymentsController> {
@@ -31,14 +32,15 @@ class StudentDashboardPaymentsPage
                 // App bar
                 const StudentDashboardPaymentsAppBarView(),
 
+                // Summary of the payments
+                const StudentDashboardPaymentsSummaryView(),
+
                 controller.state().isLoading &&
                         controller.state().studentPayments.isEmpty
 
                     // Loading
                     ? const Expanded(
-                        child: Center(
-                          child: AppLoadingWidget(),
-                        ),
+                        child: AppSkeletonListWidget(),
                       )
 
                     // Body Payments

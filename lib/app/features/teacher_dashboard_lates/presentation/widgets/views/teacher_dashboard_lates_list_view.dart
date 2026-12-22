@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
+import 'package:qyam_novers_mobile/app/global_widgets/app_entrance_widget.dart';
+import 'package:qyam_novers_mobile/app/global_widgets/app_pressable_widget.dart';
 import 'package:qyam_novers_mobile/app/core/values/app_dimensions.dart';
 
 import 'package:qyam_novers_mobile/app/features/teacher_dashboard_lates/presentation/teacher_dashboard_lates_controller.dart';
@@ -56,8 +59,16 @@ class TeacherDashboardLatesListView
             }
 
             // Payment card
-            return TeacherLatesWidget(
-              lates: controller.state().lates[index],
+            return AppEntranceWidget(
+              key: ObjectKey(
+                controller.state().lates[index],
+              ),
+              index: index,
+              child: AppPressableWidget(
+                child: TeacherLatesWidget(
+                  lates: controller.state().lates[index],
+                ),
+              ),
             );
           },
           separatorBuilder: (BuildContext context, int index) {

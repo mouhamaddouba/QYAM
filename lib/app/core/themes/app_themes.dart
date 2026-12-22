@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import 'package:qyam_novers_mobile/app/core/themes/app_page_transitions.dart';
+import 'package:qyam_novers_mobile/app/core/themes/app_theme_reveal.dart';
 import 'package:qyam_novers_mobile/app/core/values/app_colors.dart';
 import 'package:qyam_novers_mobile/app/core/storage/app_storage.dart';
 import 'package:qyam_novers_mobile/app/core/values/app_dimensions.dart';
@@ -28,6 +30,59 @@ abstract class AppThemes {
     // errorColor: AppColors.error,
     hoverColor: AppColors.errorContainer,
     scaffoldBackgroundColor: AppColors.background,
+    colorScheme: const ColorScheme.light(
+      primary: AppColors.primary,
+      onPrimary: AppColors.onPrimary,
+      primaryContainer: AppColors.primaryContainer,
+      onPrimaryContainer: AppColors.onPrimaryContainer,
+      secondary: AppColors.secondary,
+      onSecondary: AppColors.onSecondary,
+      secondaryContainer: AppColors.secondaryContainer,
+      onSecondaryContainer: AppColors.onSecondaryContainer,
+      error: AppColors.error,
+      onError: AppColors.onError,
+      errorContainer: AppColors.errorContainer,
+      onErrorContainer: AppColors.onErrorContainer,
+      surface: AppColors.surface,
+      onSurface: AppColors.onSurface,
+      surfaceContainerLow: AppColors.surface,
+      surfaceContainerHighest: AppColors.surfaceVariant,
+      onSurfaceVariant: AppColors.onSurfaceVariant,
+      outline: AppColors.outline,
+      shadow: AppColors.shadow,
+      scrim: AppColors.scrim,
+      surfaceTint: Colors.transparent,
+    ),
+    cardTheme: CardTheme(
+      color: AppColors.surface,
+      elevation: AppDimensions.zero,
+      margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(
+          AppDimensions.radius16,
+        ),
+        side: BorderSide(
+          color: AppColors.surfaceVariant,
+        ),
+      ),
+    ),
+    dividerTheme: const DividerThemeData(
+      color: AppColors.surfaceVariant,
+    ),
+    splashFactory: InkSparkle.splashFactory,
+    pageTransitionsTheme: AppPageTransitions.theme,
+    bottomSheetTheme: const BottomSheetThemeData(
+      backgroundColor: AppColors.surface,
+      surfaceTintColor: Colors.transparent,
+      showDragHandle: true,
+    ),
+    dialogTheme: const DialogTheme(
+      backgroundColor: AppColors.surface,
+      surfaceTintColor: Colors.transparent,
+    ),
+    progressIndicatorTheme: const ProgressIndicatorThemeData(
+      color: AppColors.primary,
+    ),
     shadowColor: AppColors.shadow,
     textTheme: TextTheme(
       titleSmall: TextStyle(
@@ -111,6 +166,59 @@ abstract class AppThemes {
     // errorColor: AppColors.darkError,
     hoverColor: AppColors.darkErrorContainer,
     scaffoldBackgroundColor: AppColors.darkBackground,
+    colorScheme: const ColorScheme.dark(
+      primary: AppColors.darkPrimary,
+      onPrimary: AppColors.darkOnPrimary,
+      primaryContainer: AppColors.darkPrimaryContainer,
+      onPrimaryContainer: AppColors.darkOnPrimaryContainer,
+      secondary: AppColors.darkSecondary,
+      onSecondary: AppColors.darkOnSecondary,
+      secondaryContainer: AppColors.darkSecondaryContainer,
+      onSecondaryContainer: AppColors.darkOnSecondaryContainer,
+      error: AppColors.darkError,
+      onError: AppColors.darkOnError,
+      errorContainer: AppColors.darkErrorContainer,
+      onErrorContainer: AppColors.darkOnErrorContainer,
+      surface: AppColors.darkSurface,
+      onSurface: AppColors.darkOnSurface,
+      surfaceContainerLow: AppColors.darkSurface,
+      surfaceContainerHighest: AppColors.darkSurfaceVariant,
+      onSurfaceVariant: AppColors.darkOnSurfaceVariant,
+      outline: AppColors.darkOutline,
+      shadow: AppColors.darkShadow,
+      scrim: AppColors.darkScrim,
+      surfaceTint: Colors.transparent,
+    ),
+    cardTheme: CardTheme(
+      color: AppColors.darkSurface,
+      elevation: AppDimensions.zero,
+      margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(
+          AppDimensions.radius16,
+        ),
+        side: BorderSide(
+          color: AppColors.darkSurfaceVariant,
+        ),
+      ),
+    ),
+    dividerTheme: const DividerThemeData(
+      color: AppColors.darkSurfaceVariant,
+    ),
+    splashFactory: InkSparkle.splashFactory,
+    pageTransitionsTheme: AppPageTransitions.theme,
+    bottomSheetTheme: const BottomSheetThemeData(
+      backgroundColor: AppColors.darkSurface,
+      surfaceTintColor: Colors.transparent,
+      showDragHandle: true,
+    ),
+    dialogTheme: const DialogTheme(
+      backgroundColor: AppColors.darkSurface,
+      surfaceTintColor: Colors.transparent,
+    ),
+    progressIndicatorTheme: const ProgressIndicatorThemeData(
+      color: AppColors.darkPrimary,
+    ),
     shadowColor: AppColors.shadow,
     textTheme: TextTheme(
       titleSmall: TextStyle(
@@ -205,12 +313,17 @@ abstract class AppThemes {
       isDarkMode: isDarkMode,
     );
 
-    Get.changeTheme(
-      themeData,
-    );
+    // Switch theme behind a circular reveal that starts from the finger
+    await AppThemeRevealWidget.reveal(
+      () {
+        Get.changeTheme(
+          themeData,
+        );
 
-    Get.changeThemeMode(
-      getAppThemeMode(),
+        Get.changeThemeMode(
+          getAppThemeMode(),
+        );
+      },
     );
   }
 

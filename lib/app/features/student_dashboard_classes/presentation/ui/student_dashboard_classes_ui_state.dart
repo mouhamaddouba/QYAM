@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:qyam_novers_mobile/app/core/values/app_strings.dart';
 import 'package:qyam_novers_mobile/app/features/student_dashboard_classes/domain/entities/student_classes.dart';
 import 'package:swipe_refresh/swipe_refresh.dart';
+import 'package:qyam_novers_mobile/app/core/utils/app_date_utils.dart';
 
 class StudentDashboardClassesUiState {
   final List<StudentClasses> dayClasses;
@@ -55,8 +56,7 @@ class StudentDashboardClassesUiState {
             'الخميس',
             'الجمعة',
           ],
-          selectedDay:
-              DateTime.now().weekday == 7 ? 0 : DateTime.now().weekday + 1,
+          selectedDay: AppDateUtils.todayIndexInWeek,
           isLoading: false,
           dayName: '',
           studyYear: '2023+-+2024',

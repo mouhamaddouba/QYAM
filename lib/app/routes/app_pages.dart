@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:qyam_novers_mobile/app/core/themes/app_page_transitions.dart';
 import 'package:qyam_novers_mobile/app/features/auth/presentation/student_login/student_login_page.dart';
 import 'package:qyam_novers_mobile/app/features/notifications/presentation/notifications/notifications_binding.dart';
 import 'package:qyam_novers_mobile/app/features/notifications/presentation/notifications_details/notifications_details_binding.dart';
@@ -47,7 +48,8 @@ abstract class AppPages {
       name: AppRoutes.splash,
       page: () => const SplashPage(),
       binding: SplashBinding(),
-      transition: Transition.fadeIn,
+      customTransition: AppDepthTransition(),
+      transitionDuration: AppPageTransitions.duration,
     ),
 
     /* region Auth */
@@ -57,7 +59,8 @@ abstract class AppPages {
       name: AppRoutes.mainLogin,
       page: () => const MainLoginPage(),
       binding: MainLoginBinding(),
-      transition: Transition.fadeIn,
+      customTransition: AppDepthTransition(),
+      transitionDuration: AppPageTransitions.duration,
     ),
 
     //student Login
@@ -65,7 +68,8 @@ abstract class AppPages {
       name: AppRoutes.studentLogin,
       page: () => const StudentLoginPage(),
       binding: StudentLoginBinding(),
-      transition: Transition.fadeIn,
+      customTransition: AppDepthTransition(),
+      transitionDuration: AppPageTransitions.duration,
     ),
 
     //teacher Login
@@ -73,7 +77,8 @@ abstract class AppPages {
       name: AppRoutes.teacherLogin,
       page: () => const TeacherLoginPage(),
       binding: TeacherLoginBinding(),
-      transition: Transition.fadeIn,
+      customTransition: AppDepthTransition(),
+      transitionDuration: AppPageTransitions.duration,
     ),
 
     /* endregion Auth */
@@ -89,7 +94,8 @@ abstract class AppPages {
         StudentDashboardAttendancesBinding(),
         StudentDashboardExamsBinding(),
       ],
-      transition: Transition.fadeIn,
+      customTransition: AppDepthTransition(),
+      transitionDuration: AppPageTransitions.duration,
     ),
 
     //teacher Dashboard
@@ -103,7 +109,8 @@ abstract class AppPages {
         TeacherDashboardLatesBinding(),
         TeacherDashboardExamsBinding(),
       ],
-      transition: Transition.fadeIn,
+      customTransition: AppDepthTransition(),
+      transitionDuration: AppPageTransitions.duration,
     ),
 
     /* region Notifications */
@@ -113,7 +120,8 @@ abstract class AppPages {
       name: AppRoutes.notifications,
       page: () => const NotificationsPage(),
       binding: NotificationsBinding(),
-      transition: Transition.fadeIn,
+      customTransition: AppDepthTransition(),
+      transitionDuration: AppPageTransitions.duration,
     ),
 
     //notifications Details
@@ -121,7 +129,8 @@ abstract class AppPages {
       name: AppRoutes.notificationsDetails,
       page: () => NotificationsDetailsPage(),
       binding: NotificationsDetailsBinding(),
-      transition: Transition.fadeIn,
+      customTransition: AppDepthTransition(),
+      transitionDuration: AppPageTransitions.duration,
     ),
 
     /* endregion Notifications */
@@ -133,7 +142,8 @@ abstract class AppPages {
       name: AppRoutes.studentProfile,
       page: () => const StudentProfilePage(),
       binding: StudentProfileBinding(),
-      transition: Transition.fadeIn,
+      customTransition: AppDepthTransition(),
+      transitionDuration: AppPageTransitions.duration,
     ),
 
     //student Account
@@ -141,7 +151,8 @@ abstract class AppPages {
       name: AppRoutes.studentAccount,
       page: () => const StudentAccountPage(),
       binding: StudentAccountBinding(),
-      transition: Transition.fadeIn,
+      customTransition: AppDepthTransition(),
+      transitionDuration: AppPageTransitions.duration,
     ),
 
     /* endregion Profile & account student */
@@ -153,7 +164,8 @@ abstract class AppPages {
       name: AppRoutes.teacherProfile,
       page: () => const TeacherProfilePage(),
       binding: TeacherProfileBinding(),
-      transition: Transition.fadeIn,
+      customTransition: AppDepthTransition(),
+      transitionDuration: AppPageTransitions.duration,
     ),
 
     //teacher Account
@@ -161,7 +173,8 @@ abstract class AppPages {
       name: AppRoutes.teacherAccount,
       page: () => const TeacherAccountPage(),
       binding: TeacherAccountBinding(),
-      transition: Transition.fadeIn,
+      customTransition: AppDepthTransition(),
+      transitionDuration: AppPageTransitions.duration,
     ),
 
     /* region Profile & account teacher */

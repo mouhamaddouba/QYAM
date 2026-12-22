@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:qyam_novers_mobile/app/core/extensions/num_extensions.dart';
 
+import 'package:qyam_novers_mobile/app/core/values/app_colors.dart';
 import 'package:qyam_novers_mobile/app/core/values/app_strings.dart';
 import 'package:qyam_novers_mobile/app/core/values/app_dimensions.dart';
 import 'package:qyam_novers_mobile/app/core/values/constants/app_assets.dart';
@@ -49,24 +50,32 @@ class TeacherPaymentWidget extends GetView<TeacherDashboardPaymentsController> {
 
               Expanded(
                 flex: AppDimensions.flexExpand01,
-                child: ColoredBox(
-                  color: Theme.of(context).primaryColor,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: Theme.of(context).brightness == Brightness.light
+                        ? AppColors.linearGradient01
+                        : AppColors.darkLinearGradient01,
+                  ),
                   child: Padding(
                     padding: const EdgeInsetsDirectional.symmetric(
-                      horizontal: AppDimensions.paddingOrMargin16,
+                      horizontal: AppDimensions.paddingOrMargin8,
                     ),
-
                     // Pay number
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        // pay Number
-                        AppTextWidget(
-                          teacherPaymentData.payNo.toString(),
+                    child: Center(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: AppTextWidget(
+                          '#${teacherPaymentData.payNo}',
                           textAlign: TextAlign.center,
-                          textStyle: Theme.of(context).textTheme.titleLarge,
+                          maxLines: AppConstants.maxLines,
+                          textStyle: Theme.of(context)
+                              .textTheme
+                              .titleLarge
+                              ?.copyWith(
+                                color: AppColors.onPrimary,
+                              ),
                         ),
-                      ],
+                      ),
                     ),
                   ),
                 ),
