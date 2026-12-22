@@ -3,6 +3,7 @@ abstract class AppConstants {
   static const int receiveUrlTimeout = 60;
   static const int connectUrlTimeout = 60;
   static const int maxExceptionMessageLength = 100;
+  static const int mockApiLatency = 650;
 
   // Animation delay
   static const int splashDelay = 1;

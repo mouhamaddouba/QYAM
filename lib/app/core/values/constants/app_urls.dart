@@ -1,5 +1,21 @@
 abstract class AppUrls {
-  static const String baseUrl = 'http://104.238.159.155:4041/qiam-api';
+  /// The original server (104.238.159.155) is offline, so the app answers
+  /// requests locally from `MockDatabase` unless told otherwise:
+  ///   flutter run --dart-define=USE_MOCK_API=false
+  ///               --dart-define=API_BASE_URL=http://10.0.2.2:8080/qiam-api
+  static const bool useMockApi = bool.fromEnvironment(
+    'USE_MOCK_API',
+    defaultValue: true,
+  );
+
+  static const String baseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'http://104.238.159.155:4041/qiam-api',
+  );
+
+  /// Images may come as a path on the server or as a full url
+  static String image(String path) =>
+      path.startsWith('http') ? path : baseUrl + path;
 
   //region Accounts
   static String login() => '/api/MobAccounts/Login';

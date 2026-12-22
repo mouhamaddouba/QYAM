@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 
+import 'package:qyam_novers_mobile/app/core/network/mock/mock_api_interceptor.dart';
 import 'package:qyam_novers_mobile/app/core/values/app_strings.dart';
 import 'package:qyam_novers_mobile/app/core/values/constants/app_urls.dart';
 import 'package:qyam_novers_mobile/app/core/values/constants/app_constants.dart';
@@ -21,7 +22,10 @@ class ApiProvider {
         seconds: AppConstants.connectUrlTimeout,
       ),
     ),
-  );
+  )..interceptors.addAll([
+      // Serve data locally while the real server is offline
+      if (AppUrls.useMockApi) MockApiInterceptor(),
+    ]);
 
   static Future<void> post({
     required String token,
@@ -33,16 +37,18 @@ class ApiProvider {
     Function(int sent, int total)? onSendProgress,
     Function(int sent, int total)? onReceiveProgress,
   }) async {
-    _dio.interceptors.add(
-      LogInterceptor(
-        responseBody: true,
-        requestBody: true,
-        responseHeader: true,
-        requestHeader: true,
-        request: true,
-        error: true,
-      ),
-    );
+    if (!_dio.interceptors.any((element) => element is LogInterceptor)) {
+      _dio.interceptors.add(
+        LogInterceptor(
+          responseBody: true,
+          requestBody: true,
+          responseHeader: true,
+          requestHeader: true,
+          request: true,
+          error: true,
+        ),
+      );
+    }
     if (token.isEmpty) {
       _dio.options.headers['Authorization'] = '';
     } else {
@@ -88,16 +94,18 @@ class ApiProvider {
     Function(int sent, int total)? onSendProgress,
     Function(int sent, int total)? onReceiveProgress,
   }) async {
-    _dio.interceptors.add(
-      LogInterceptor(
-        responseBody: true,
-        requestBody: true,
-        responseHeader: true,
-        requestHeader: true,
-        request: true,
-        error: true,
-      ),
-    );
+    if (!_dio.interceptors.any((element) => element is LogInterceptor)) {
+      _dio.interceptors.add(
+        LogInterceptor(
+          responseBody: true,
+          requestBody: true,
+          responseHeader: true,
+          requestHeader: true,
+          request: true,
+          error: true,
+        ),
+      );
+    }
     if (token.isEmpty) {
       _dio.options.headers['Authorization'] = '';
     } else {

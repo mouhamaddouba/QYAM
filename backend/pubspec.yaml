@@ -1,0 +1,7 @@
+name: qyam_mock_backend
+description: Standalone mock server for the Qyam app (same contract as qiam-api).
+publish_to: 'none'
+version: 1.0.0
+
+environment:
+  sdk: '>=3.4.3 <4.0.0'

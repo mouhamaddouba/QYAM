@@ -51,7 +51,7 @@ class NotificationsDetailsImageView
               ? Theme.of(context).brightness == Brightness.light
                   ? AppAssets.logo
                   : AppAssets.logoWhite
-              : AppUrls.baseUrl + notificationData.image,
+              : AppUrls.image(notificationData.image),
           // width: AppDimensions.width180,
           // height: AppDimensions.height180,
         ),
