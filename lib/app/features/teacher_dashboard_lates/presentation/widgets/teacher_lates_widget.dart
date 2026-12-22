@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
+import 'package:qyam_novers_mobile/app/core/values/app_colors.dart';
 import 'package:intl/intl.dart';
 import 'package:qyam_novers_mobile/app/core/values/app_strings.dart';
 import 'package:qyam_novers_mobile/app/features/teacher_dashboard_lates/domain/entities/teacher_lates.dart';
@@ -39,8 +40,12 @@ class TeacherLatesWidget extends GetView<TeacherDashboardLatesController> {
             // The Primary section of the card
             Expanded(
               flex: AppDimensions.flexExpand01,
-              child: ColoredBox(
-                color: Theme.of(context).primaryColor,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: Theme.of(context).brightness == Brightness.light
+                      ? AppColors.linearGradient01
+                      : AppColors.darkLinearGradient01,
+                ),
                 child: Padding(
                   padding: const EdgeInsetsDirectional.symmetric(
                     horizontal: AppDimensions.paddingOrMargin16,
@@ -53,7 +58,10 @@ class TeacherLatesWidget extends GetView<TeacherDashboardLatesController> {
                       // Time
                       AppTextWidget(
                         lates.minutes.toString(),
-                        textStyle: Theme.of(context).textTheme.titleMedium,
+                        textStyle:
+                            Theme.of(context).textTheme.titleMedium?.copyWith(
+                                  color: AppColors.onPrimary,
+                                ),
                         textAlign: TextAlign.center,
                         isAutoSized: true,
                       ),
@@ -64,7 +72,10 @@ class TeacherLatesWidget extends GetView<TeacherDashboardLatesController> {
                             ? AppStrings.minutes.tr
                             : AppStrings.minute.tr,
                         textAlign: TextAlign.center,
-                        textStyle: Theme.of(context).textTheme.headlineLarge,
+                        textStyle:
+                            Theme.of(context).textTheme.headlineLarge?.copyWith(
+                                  color: AppColors.onPrimary,
+                                ),
                         isAutoSized: true,
                       ),
                     ],

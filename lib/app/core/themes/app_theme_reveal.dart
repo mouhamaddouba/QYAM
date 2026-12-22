@@ -124,7 +124,11 @@ class _AppThemeRevealWidgetState extends State<AppThemeRevealWidget>
         children: [
           RepaintBoundary(
             key: _boundaryKey,
-            child: widget.child,
+            // Pages that sink back during navigation reveal this color
+            child: ColoredBox(
+              color: Theme.of(context).scaffoldBackgroundColor,
+              child: widget.child,
+            ),
           ),
           if (_snapshot != null)
             Positioned.fill(

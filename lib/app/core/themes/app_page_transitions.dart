@@ -107,13 +107,13 @@ class AppDepthTransitionWidget extends StatelessWidget {
         final enterValue = enter.value;
         final exitValue = exit.value;
 
-        final scale = _lerp(0.92, 1, enterValue) * _lerp(1, 0.92, exitValue);
+        final scale = _lerp(0.94, 1, enterValue) * _lerp(1, 0.94, exitValue);
         final dx = (1 - enterValue) * 0.24 * direction -
             exitValue * 0.10 * direction;
         final radius =
             _cornerRadius * math.max(1 - enterValue, exitValue).clamp(0.0, 1.0);
         final opacity = (enterValue / 0.55).clamp(0.0, 1.0);
-        final dim = 0.28 * exitValue;
+        final dim = 0.18 * exitValue;
 
         return FractionalTranslation(
           translation: Offset(dx, 0),
