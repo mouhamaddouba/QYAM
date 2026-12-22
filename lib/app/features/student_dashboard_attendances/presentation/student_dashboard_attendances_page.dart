@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
+import 'package:qyam_novers_mobile/app/features/student_dashboard_attendances/presentation/widgets/views/student_dashboard_attendances_summary_view.dart';
 
 import 'package:qyam_novers_mobile/app/core/values/app_strings.dart';
 import 'package:qyam_novers_mobile/app/core/values/app_dimensions.dart';
@@ -38,6 +39,9 @@ class StudentDashboardAttendancesPage
 
                   // Calender
                   const StudentDashboardAttendancesCalenderView(),
+
+                  // Month summary
+                  const StudentDashboardAttendancesSummaryView(),
 
                   controller.state().isLoading &&
                           controller.state().attendances.isEmpty

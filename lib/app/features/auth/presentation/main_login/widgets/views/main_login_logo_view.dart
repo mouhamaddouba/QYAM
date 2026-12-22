@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
+import 'package:qyam_novers_mobile/app/features/splash/presentation/widgets/views/splash_logo_view.dart';
 
 import 'package:qyam_novers_mobile/app/core/values/app_dimensions.dart';
 import 'package:qyam_novers_mobile/app/core/values/constants/app_assets.dart';
@@ -26,6 +27,7 @@ class MainLoginLogoView extends GetView<MainLoginController> {
 
       // Logo
       child: AppImageWidget(
+        tag: SplashLogoView.heroTag,
         path: Theme.of(context).brightness == Brightness.light
             ? AppAssets.logo
             : AppAssets.logoWhite,

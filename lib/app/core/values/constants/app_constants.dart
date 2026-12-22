@@ -6,7 +6,7 @@ abstract class AppConstants {
   static const int mockApiLatency = 650;
 
   // Animation delay
-  static const int splashDelay = 1;
+  static const int splashDelay = 2;
   static const int refreshDelay = 3;
   static const int delayCalender = 100;
 

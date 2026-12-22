@@ -159,4 +159,20 @@ abstract class AppStrings {
   static const String unKnowSender = 'unKnowSender';
   static const String unKnowEmail = 'unKnowEmail';
   //endregion notification
+
+  //region new design
+  static const String liveNow = 'liveNow';
+  static const String startsIn = 'startsIn';
+  static const String minutesLeft = 'minutesLeft';
+  static const String examInDays = 'examInDays';
+  static const String examToday = 'examToday';
+  static const String examTomorrow = 'examTomorrow';
+  static const String presentDays = 'presentDays';
+  static const String absentDays = 'absentDays';
+  static const String attendanceRate = 'attendanceRate';
+  static const String lastPayment = 'lastPayment';
+  static const String paymentsCount = 'paymentsCount';
+  static const String currency = 'currency';
+  static const String demoAccountsHint = 'demoAccountsHint';
+  //endregion new design
 }

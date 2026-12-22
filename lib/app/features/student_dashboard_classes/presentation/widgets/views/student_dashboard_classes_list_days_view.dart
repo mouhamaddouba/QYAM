@@ -69,9 +69,9 @@ class StudentDashboardClassesListDaysView
                   ? AppColors.onPrimaryContainer
                   : AppColors.darkOnPrimaryContainer;
 
-              // Day name, today's day carries a small dot
-              return Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+              // Day name, today's day carries a small dot under it
+              return Stack(
+                alignment: Alignment.center,
                 children: [
                   AppTextWidget(
                     controller.state().weekDays[index],
@@ -82,20 +82,21 @@ class StudentDashboardClassesListDaysView
                     ),
                     textAlign: TextAlign.center,
                     fontSize: AppDimensions.fontSize08.sp,
+                    maxLines: AppConstants.maxLines,
                   ),
                   if (index == AppDateUtils.todayIndexInWeek)
-                    Container(
-                      width: AppDimensions.paddingOrMargin4,
-                      height: AppDimensions.paddingOrMargin4,
-                      margin: const EdgeInsetsDirectional.only(
-                        top: AppDimensions.paddingOrMargin2,
-                      ),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Color.lerp(
-                          AppColors.secondary,
-                          AppColors.onPrimary,
-                          selection,
+                    PositionedDirectional(
+                      bottom: AppDimensions.paddingOrMargin4,
+                      child: Container(
+                        width: AppDimensions.paddingOrMargin4,
+                        height: AppDimensions.paddingOrMargin4,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Color.lerp(
+                            AppColors.secondary,
+                            AppColors.onPrimary,
+                            selection,
+                          ),
                         ),
                       ),
                     ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:qyam_novers_mobile/app/core/values/constants/app_constants.dart';
 
 import 'package:get/get.dart';
 
@@ -54,9 +55,12 @@ class StudentExamsDetailsWidget
           ),
 
           // Title
-          AppTextWidget(
-            title,
-            textStyle: textStyle,
+          Flexible(
+            child: AppTextWidget(
+              title,
+              textStyle: textStyle,
+              maxLines: AppConstants.maxLines,
+            ),
           ),
         ],
       ),
