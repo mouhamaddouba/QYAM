@@ -9,7 +9,7 @@ import 'package:qyam_novers_mobile/app/features/notifications/presentation/notif
 import 'package:qyam_novers_mobile/app/features/notifications/presentation/notifications/widgets/views/notifications_app_bar_view.dart';
 import 'package:qyam_novers_mobile/app/features/notifications/presentation/notifications/widgets/views/notifications_list_view.dart';
 
-import 'package:qyam_novers_mobile/app/global_widgets/app_loading_widget.dart';
+import 'package:qyam_novers_mobile/app/global_widgets/app_skeleton_list_widget.dart';
 import 'package:qyam_novers_mobile/app/global_widgets/app_no_data_found_widget.dart';
 
 class NotificationsPage extends GetView<NotificationsController> {
@@ -36,9 +36,7 @@ class NotificationsPage extends GetView<NotificationsController> {
 
                     // Loading
                     ? const Expanded(
-                        child: Center(
-                          child: AppLoadingWidget(),
-                        ),
+                        child: AppSkeletonListWidget(),
                       )
 
                     // Body notifications

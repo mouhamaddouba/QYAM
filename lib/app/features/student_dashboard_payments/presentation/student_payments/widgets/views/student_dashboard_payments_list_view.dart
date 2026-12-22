@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
 
+import 'package:qyam_novers_mobile/app/global_widgets/app_entrance_widget.dart';
+import 'package:qyam_novers_mobile/app/global_widgets/app_pressable_widget.dart';
+
 import 'package:qyam_novers_mobile/app/core/values/app_dimensions.dart';
 import 'package:qyam_novers_mobile/app/features/student_dashboard_payments/presentation/student_payments/ui/student_dashboard_payments_ui_event.dart';
 
@@ -60,15 +63,23 @@ class StudentDashboardPaymentListView
             }
 
             // Payment card
-            return StudentPaymentWidget(
-              studentPaymentData: controller.state().studentPayments[index],
-              onTap: (StudentPaymentsDataList payment) {
-                controller.on(
-                  event: StudentDashboardPaymentsUiEvent.showDialog(
-                    paymentsData: payment,
-                  ),
-                );
-              },
+            return AppEntranceWidget(
+              key: ObjectKey(
+                controller.state().studentPayments[index],
+              ),
+              index: index,
+              child: AppPressableWidget(
+                child: StudentPaymentWidget(
+                  studentPaymentData: controller.state().studentPayments[index],
+                  onTap: (StudentPaymentsDataList payment) {
+                    controller.on(
+                      event: StudentDashboardPaymentsUiEvent.showDialog(
+                        paymentsData: payment,
+                      ),
+                    );
+                  },
+                ),
+              ),
             );
           },
           separatorBuilder: (BuildContext context, int index) {

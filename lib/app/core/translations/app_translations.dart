@@ -6,6 +6,7 @@ import 'from/ar_sa_translations.dart';
 import 'from/en_us_translations.dart';
 
 import 'package:qyam_novers_mobile/app/core/storage/app_storage.dart';
+import 'package:qyam_novers_mobile/app/core/themes/app_theme_reveal.dart';
 
 class AppTranslations extends Translations {
   //region Languages Keys
@@ -60,10 +61,15 @@ class AppTranslations extends Translations {
       );
     }
 
-    return Get.updateLocale(
-      _getLocale(
-        locale,
-      ),
+    // Switch language behind a circular reveal
+    return AppThemeRevealWidget.reveal(
+      () {
+        Get.updateLocale(
+          _getLocale(
+            locale,
+          ),
+        );
+      },
     );
   }
 

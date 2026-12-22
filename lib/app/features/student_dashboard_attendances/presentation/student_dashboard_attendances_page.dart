@@ -10,7 +10,7 @@ import 'package:qyam_novers_mobile/app/features/student_dashboard_attendances/pr
 import 'package:qyam_novers_mobile/app/features/student_dashboard_attendances/presentation/widgets/student_dashboard_attendance_notes_widget.dart';
 import 'package:qyam_novers_mobile/app/features/student_dashboard_attendances/presentation/widgets/views/student_dashboard_attendances_calender_view.dart';
 
-import 'package:qyam_novers_mobile/app/global_widgets/app_loading_widget.dart';
+import 'package:qyam_novers_mobile/app/global_widgets/app_skeleton_list_widget.dart';
 import 'package:qyam_novers_mobile/app/global_widgets/app_no_data_found_widget.dart';
 
 class StudentDashboardAttendancesPage
@@ -44,9 +44,7 @@ class StudentDashboardAttendancesPage
 
                       // Loading
                       ? const Expanded(
-                          child: Center(
-                            child: AppLoadingWidget(),
-                          ),
+                          child: AppSkeletonListWidget(),
                         )
 
                       // Notes

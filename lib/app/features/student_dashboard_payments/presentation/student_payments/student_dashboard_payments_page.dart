@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 
 import 'package:qyam_novers_mobile/app/core/values/app_strings.dart';
 
-import 'package:qyam_novers_mobile/app/global_widgets/app_loading_widget.dart';
+import 'package:qyam_novers_mobile/app/global_widgets/app_skeleton_list_widget.dart';
 import 'package:qyam_novers_mobile/app/global_widgets/app_no_data_found_widget.dart';
 
 import 'package:qyam_novers_mobile/app/features/student_dashboard_payments/presentation/student_payments/student_dashboard_payments_controller.dart';
@@ -36,9 +36,7 @@ class StudentDashboardPaymentsPage
 
                     // Loading
                     ? const Expanded(
-                        child: Center(
-                          child: AppLoadingWidget(),
-                        ),
+                        child: AppSkeletonListWidget(),
                       )
 
                     // Body Payments

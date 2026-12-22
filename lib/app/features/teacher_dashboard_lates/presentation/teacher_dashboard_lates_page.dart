@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 
 import 'package:qyam_novers_mobile/app/core/values/app_strings.dart';
 
-import 'package:qyam_novers_mobile/app/global_widgets/app_loading_widget.dart';
+import 'package:qyam_novers_mobile/app/global_widgets/app_skeleton_list_widget.dart';
 import 'package:qyam_novers_mobile/app/global_widgets/app_no_data_found_widget.dart';
 
 import 'package:qyam_novers_mobile/app/features/teacher_dashboard_lates/presentation/teacher_dashboard_lates_controller.dart';
@@ -35,9 +35,7 @@ class TeacherDashboardLatesPage
 
                     // Loading
                     ? const Expanded(
-                        child: Center(
-                          child: AppLoadingWidget(),
-                        ),
+                        child: AppSkeletonListWidget(),
                       )
 
                     // Body lates

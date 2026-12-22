@@ -3,7 +3,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:get/get.dart';
 
+import 'package:qyam_novers_mobile/app/core/utils/app_date_utils.dart';
 import 'package:qyam_novers_mobile/app/global_widgets/app_text_widget.dart';
+import 'package:qyam_novers_mobile/app/global_widgets/app_liquid_selector_widget.dart';
 
 import 'package:qyam_novers_mobile/app/core/values/export/export_values.dart';
 
@@ -20,87 +22,88 @@ class TeacherDashboardClassesListDaysView
 
   @override
   Widget build(BuildContext context) {
+    final isLight = Theme.of(context).brightness == Brightness.light;
+
     return Padding(
       padding: const EdgeInsetsDirectional.only(
         bottom: AppDimensions.paddingOrMargin8,
       ),
-      child: SizedBox(
-        height: AppDimensions.paddingOrMargin36,
-        child: ListView.separated(
-          // Padding for list
-          padding: const EdgeInsetsDirectional.symmetric(
-            horizontal: AppDimensions.paddingOrMargin16,
-          ),
-          controller: controller.state().scrollController,
-          scrollDirection: Axis.horizontal,
-          physics: const BouncingScrollPhysics(),
-          itemCount: controller.state().weekDays.length,
-          itemBuilder: (BuildContext context, int index) {
-            return InkWell(
-              borderRadius: BorderRadius.circular(
-                AppDimensions.radius10,
+      child: Obx(
+        () {
+          // Days with a liquid indicator flowing between them
+          return AppLiquidSelectorWidget(
+            itemCount: controller.state().weekDays.length,
+            selectedIndex: controller.state().selectedDay,
+            itemWidth: AppDimensions.width94.w,
+            height: AppDimensions.paddingOrMargin40,
+            indicatorGradient: isLight
+                ? AppColors.linearGradient01
+                : AppColors.darkLinearGradient01,
+            indicatorShadow: [
+              BoxShadow(
+                color: AppColors.primary.withOpacity(
+                  AppConstants.opacity_06 / 2,
+                ),
+                blurRadius: AppDimensions.radius12,
+                offset: const Offset(
+                  AppDimensions.zero,
+                  AppDimensions.paddingOrMargin4,
+                ),
               ),
-              onTap: () {
-                controller.on(
-                  event: TeacherDashboardClassesUiEvent.selectDays(
-                    dayId: index,
-                  ),
-                );
-                controller.on(
-                  event: TeacherDashboardClassesUiEvent.filterClassesByDay(
-                    filteredData: controller.state().filteredData,
-                  ),
-                );
-              },
-              child: Obx(
-                () {
-                  return AnimatedContainer(
-                    duration: const Duration(
-                      milliseconds: AppConstants.animateContainerClasses,
+            ],
+            itemBackgroundColor: Theme.of(context).cardColor,
+            onTap: (int index) {
+              controller.on(
+                event: TeacherDashboardClassesUiEvent.selectDays(
+                  dayId: index,
+                ),
+              );
+              controller.on(
+                event: TeacherDashboardClassesUiEvent.filterClassesByDay(
+                  filteredData: controller.state().filteredData,
+                ),
+              );
+            },
+            itemBuilder: (BuildContext context, int index, double selection) {
+              final unselectedColor = isLight
+                  ? AppColors.onPrimaryContainer
+                  : AppColors.darkOnPrimaryContainer;
+
+              // Day name, today's day carries a small dot
+              return Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  AppTextWidget(
+                    controller.state().weekDays[index],
+                    textColor: Color.lerp(
+                      unselectedColor,
+                      AppColors.onPrimary,
+                      selection,
                     ),
-
-                    width: AppDimensions.width94.w,
-
-                    // Padding for inner Container
-                    padding: const EdgeInsetsDirectional.symmetric(
-                      horizontal: AppDimensions.paddingOrMargin16,
-                      vertical: AppDimensions.paddingOrMargin10,
-                    ),
-
-                    // Style container
-                    decoration: BoxDecoration(
-                      color: controller.state().selectedDay == index
-                          ? Theme.of(context).primaryColor
-                          : Theme.of(context).cardColor,
-                      borderRadius: BorderRadiusDirectional.circular(
-                        AppDimensions.radius10,
+                    textAlign: TextAlign.center,
+                    fontSize: AppDimensions.fontSize08.sp,
+                  ),
+                  if (index == AppDateUtils.todayIndexInWeek)
+                    Container(
+                      width: AppDimensions.paddingOrMargin4,
+                      height: AppDimensions.paddingOrMargin4,
+                      margin: const EdgeInsetsDirectional.only(
+                        top: AppDimensions.paddingOrMargin2,
+                      ),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Color.lerp(
+                          AppColors.secondary,
+                          AppColors.onPrimary,
+                          selection,
+                        ),
                       ),
                     ),
-
-                    // Style text container
-                    child: AppTextWidget(
-                      controller.state().weekDays[index],
-                      textColor: controller.state().selectedDay == index
-                          ? Theme.of(context).brightness == Brightness.light
-                              ? AppColors.onPrimary
-                              : AppColors.darkOnPrimary
-                          : Theme.of(context).brightness == Brightness.light
-                              ? AppColors.onPrimaryContainer
-                              : AppColors.darkOnPrimaryContainer,
-                      textAlign: TextAlign.center,
-                      fontSize: AppDimensions.fontSize08.sp,
-                    ),
-                  );
-                },
-              ),
-            );
-          },
-          separatorBuilder: (BuildContext context, int index) {
-            return const SizedBox(
-              width: AppDimensions.paddingOrMargin8,
-            );
-          },
-        ),
+                ],
+              );
+            },
+          );
+        },
       ),
     );
   }

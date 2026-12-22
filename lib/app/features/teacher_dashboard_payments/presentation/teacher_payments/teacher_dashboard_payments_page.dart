@@ -7,7 +7,7 @@ import 'package:qyam_novers_mobile/app/features/teacher_dashboard_payments/prese
 import 'package:qyam_novers_mobile/app/features/teacher_dashboard_payments/presentation/teacher_payments/widgets/views/teacher_dashboard_payments_app_bar_view.dart';
 import 'package:qyam_novers_mobile/app/features/teacher_dashboard_payments/presentation/teacher_payments/widgets/views/teacher_dashboard_payments_list_view.dart';
 
-import 'package:qyam_novers_mobile/app/global_widgets/app_loading_widget.dart';
+import 'package:qyam_novers_mobile/app/global_widgets/app_skeleton_list_widget.dart';
 import 'package:qyam_novers_mobile/app/global_widgets/app_no_data_found_widget.dart';
 
 class TeacherDashboardPaymentsPage
@@ -35,9 +35,7 @@ class TeacherDashboardPaymentsPage
 
                     // Loading
                     ? const Expanded(
-                        child: Center(
-                          child: AppLoadingWidget(),
-                        ),
+                        child: AppSkeletonListWidget(),
                       )
 
                     // Body Payments

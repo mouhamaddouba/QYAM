@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
+
+import 'package:qyam_novers_mobile/app/global_widgets/app_entrance_widget.dart';
+import 'package:qyam_novers_mobile/app/global_widgets/app_pressable_widget.dart';
 import 'package:qyam_novers_mobile/app/core/values/app_colors.dart';
 
 import 'package:qyam_novers_mobile/app/core/values/app_dimensions.dart';
@@ -76,15 +79,23 @@ class NotificationsListView extends GetView<NotificationsController> {
               }
 
               // Notification card
-              return NotificationWidget(
-                notificationsData: controller.state().notifications[index],
-                onTap: (NotificationsData notificationsData) {
-                  controller.on(
-                    event: NotificationsUiEvent.toNotificationsDetails(
-                      notificationsData: notificationsData,
-                    ),
-                  );
-                },
+              return AppEntranceWidget(
+                key: ObjectKey(
+                  controller.state().notifications[index],
+                ),
+                index: index,
+                child: AppPressableWidget(
+                  child: NotificationWidget(
+                    notificationsData: controller.state().notifications[index],
+                    onTap: (NotificationsData notificationsData) {
+                      controller.on(
+                        event: NotificationsUiEvent.toNotificationsDetails(
+                          notificationsData: notificationsData,
+                        ),
+                      );
+                    },
+                  ),
+                ),
               );
             },
             separatorBuilder: (BuildContext context, int index) {

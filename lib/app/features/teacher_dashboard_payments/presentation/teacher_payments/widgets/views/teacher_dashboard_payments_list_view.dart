@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
 
+import 'package:qyam_novers_mobile/app/global_widgets/app_entrance_widget.dart';
+import 'package:qyam_novers_mobile/app/global_widgets/app_pressable_widget.dart';
+
 import 'package:qyam_novers_mobile/app/core/values/app_dimensions.dart';
 import 'package:qyam_novers_mobile/app/features/teacher_dashboard_payments/presentation/teacher_payments/teacher_dashboard_payments_controller.dart';
 import 'package:qyam_novers_mobile/app/features/teacher_dashboard_payments/presentation/teacher_payments/ui/teacher_dashboard_payments_ui_event.dart';
@@ -60,17 +63,25 @@ class TeacherDashboardPaymentsListView
             }
 
             // Payment card
-            return TeacherPaymentWidget(
-              teacherPaymentData: controller.state().teacherPayments[index],
+            return AppEntranceWidget(
+              key: ObjectKey(
+                controller.state().teacherPayments[index],
+              ),
+              index: index,
+              child: AppPressableWidget(
+                child: TeacherPaymentWidget(
+                  teacherPaymentData: controller.state().teacherPayments[index],
 
-              // To-Do : add bottom sheet for show long notes
-              onTap: (TeacherPaymentsDataList payment) {
-                controller.on(
-                  event: TeacherDashboardPaymentsUiEvent.showDialog(
-                    paymentsData: payment,
-                  ),
-                );
-              },
+                  // To-Do : add bottom sheet for show long notes
+                  onTap: (TeacherPaymentsDataList payment) {
+                    controller.on(
+                      event: TeacherDashboardPaymentsUiEvent.showDialog(
+                        paymentsData: payment,
+                      ),
+                    );
+                  },
+                ),
+              ),
             );
           },
           separatorBuilder: (BuildContext context, int index) {
